@@ -1,65 +1,71 @@
-import Image from "next/image";
+"use client";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
+  const [loaded, setLoaded] = useState(false);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    setLoaded(true);
+
+    const handleMouseMove = (e: MouseEvent) => {
+      setPosition({ x: e.clientX, y: e.clientY });
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="relative min-h-screen bg-[#0a0a0a] text-white flex flex-col justify-center items-center px-8 overflow-hidden">
+
+      {/* Ambient Light */}
+      <div
+        className="pointer-events-none absolute w-[600px] h-[600px] rounded-full blur-3xl opacity-20"
+        style={{
+          background: "radial-gradient(circle, white, transparent 70%)",
+          left: position.x - 300,
+          top: position.y - 300,
+        }}
+      />
+
+      {/* Brand Mark */}
+      <div className="absolute top-10 left-10 text-sm tracking-[0.4em] text-gray-500">
+        NEXUS.AI
+      </div>
+
+      {/* Main Content */}
+      <div
+        className={`transition-all duration-1000 ease-out ${
+          loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        }`}
+      >
+        <h1 className="text-7xl md:text-8xl font-light tracking-tight text-center leading-tight">
+          Intelligence,<br />
+          Refined.
+        </h1>
+
+        <p className="mt-8 text-gray-400 text-center max-w-xl text-lg leading-relaxed">
+          Nexus.ai is a precision-engineered AI system designed for those who expect more.
+        </p>
+
+        <div className="mt-12 flex justify-center">
+          <button
+            onClick={() => router.push("/dashboard")}
+            className="px-10 py-4 border border-white rounded-full text-sm tracking-widest hover:bg-white hover:text-black transition-all duration-500"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            ENTER
+          </button>
         </div>
-      </main>
-    </div>
+      </div>
+
+      {/* Footer */}
+      <div className="absolute bottom-8 text-xs text-gray-600 tracking-widest">
+        © 2026 NEXUS LABS
+      </div>
+
+    </main>
   );
 }
